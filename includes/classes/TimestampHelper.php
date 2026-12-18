@@ -228,15 +228,15 @@ class TimestampHelper {
 	 *
 	 * @since 1.8.0
 	 *
-	 * @param int|WP_Post|null $post           Optional. Post ID or post object. `null`, `false`, `0` and other PHP falsey values
+	 * @param int|WP_Post|null $post           Post ID or post object. `null`, `false`, `0` and other PHP falsey values
 	 *                                         return the current global post inside the loop. A numerically valid post ID that
-	 *                                         points to a non-existent post returns `null`. Defaults to global $post.
+	 *                                         points to a non-existent post returns `null`.
 	 * @param string           $certificate_id The id of the certificate to update.
 	 * @return object|false                    The data returned by the API on success, or false on failure.
 	 * @throws \Exception                      If the certificate id, options, post content, or API key is empty.
 	 * @throws \Throwable                      If an exception occurs during the process.
 	 */
-	private function update_certificate_post( $post = null, $certificate_id ) {
+	private function update_certificate_post( $post, $certificate_id ) {
 		try {
 
 			$post = get_post( $post );
